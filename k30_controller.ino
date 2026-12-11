@@ -5,16 +5,13 @@
 
 #include "input.h"
 #include "measurer.h"
-#include "ui.h"
-#include "display.h"
+#include "screenManager.h"
 #include "data.h"
 #include <EEPROM.h>
 
-Input input;
-Measurer measurer;
-UI ui;
-Display display;
+//Measurer measurer;
 Data data;
+ScreenManager screenManager(data);
 
 void setup(void) {
 
@@ -35,23 +32,20 @@ void setup(void) {
 //    data.resultValues.setValue(Mode::CONTROL_IB, 0);
 //    data.resultValues.setValue(Mode::CONTROL_IK, 0);
 
-
-    input.init();
-    display.init();
     measurer.init();
 }
 
 void loop(void) {
     
-    if (measurer.measureIsFinished()) {
-        input.update();
-        ui.update(input, measurer, data);
-    }
-
-    measurer.update(data);
-
-    if (data.processIsChanged()) ui.draw(display, data);
-    if (ui.requestedRedrawing()) ui.draw(display, data);
+//    if (measurer.measureIsFinished()) {
+//        input.update();
+//        ui.update(input, measurer, data);
+//    }
+//
+//    measurer.update(data);
+//
+//    if (data.processIsChanged()) ui.draw(display, data);
+//    if (ui.requestedRedrawing()) ui.draw(display, data);
     
 //    if (data.requestedUpdateEeprom()) {     //разделить?
 //        EEPROM.put(ADRMEM_IB, data.amperageValues.value(AmperageValues::ChangeType::IB));

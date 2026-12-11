@@ -3,10 +3,6 @@
 Input::Input()
     : control(5, 7, 9)
     , puskBtn(3) {
-      
-}
-  
-void Input::init() {
     control.setTimeout(4000);
     control.setHoldTimeout(1000);
 }

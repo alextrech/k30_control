@@ -7,10 +7,6 @@ Display::Display() {
     tft.fillScreen(TFT_BLACK);
 }
 
-void Display::init() {
-  
-}
-
 void Display::drawMain(int selectedItem, const Data& data) {
     int colon = 56;
     int stroke = 47;

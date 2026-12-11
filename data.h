@@ -107,8 +107,8 @@ private:
 };
 
 struct Data {
-    Mode currentMode = Mode::NONE;
-    ResultValues resultValues = ResultValues();
+//    Mode currentMode = Mode::NONE;
+//    ResultValues resultValues = ResultValues();
 //    CalibrValues calibrValues = CalibrValues();
 //    Timers timers = Timers();
 
@@ -119,7 +119,7 @@ struct Data {
 //    bool processIsChanged();
 //    bool blink = false;
 private:
-    bool updateEepromRequest = false;
+//    bool updateEepromRequest = false;
 //    int processPercent_ = 100;
 //    bool processChanged_ = false;
 };
