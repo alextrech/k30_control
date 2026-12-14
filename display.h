@@ -7,9 +7,29 @@ enum class Mode;
 class Display {
 public:
     Display();
-    void drawMain(int selectedItem, const Data& data);
-    void updateCell(int cellNum, const Data& data);
+    /* Menu */
+    void fullDrawMenu();
+    void changeMenuItem(int nextItem, int prevItem);
+    //
+    /* Measure */
+    void fullDrawMeasure();
+    void drawMeasureResult(int cell);
+    void changeMeasureSet(int set);
+    void changeMeasureItem(int item);
+    //
 private:
-    
+    void drawPersistent();
+    void drawHeader();
+    void drawFooter();
+    /* Menu */
+    void drawMenuItem(int item, bool isSelected);
+    //
+    /* Measure */
+    void drawMeasureCell(int cell, bool isSelected);
     TFT_eSPI tft;
+
+    struct Constants {
+        const int start = 25;
+        const int end = 479 - start;
+    } constants;
 };

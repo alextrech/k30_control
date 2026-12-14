@@ -2,20 +2,21 @@
 
 class Screen;
 class Measurer;
+class Input;
+class Display;
 struct Data;
 
 class ScreenManager {
 public:
-    ScreenManager();
+    ScreenManager(Screen* const* screens);
     void update(const Input& input, Measurer& measurer, Data& data);
-//    void drawScreen(const Display& display, const Data& data);
-//    void updateScreen();
-//    bool requestedRedrawing();
 private:
-    Screen currentScreen_;
-    Data &data_;
-    Input input_;
-    Display display_;
-//    void redrawingRequired();
-//    bool redrawRequest_ = false;
+    Screen* const* screens_;
+    int currentScreen_;
+    Data& data_;
+    Input& input_;
+    Display& display_;
+
+    void changeScreen(int screen);
+    //    void updateScreen();
 };

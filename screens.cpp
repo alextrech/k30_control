@@ -2,10 +2,158 @@
 #include "display.h"
 #include "data.h"
 
-Screen::Screen(const Display& display, const Data& data) 
-    : display_(display)
-    , data_(data)
-    , numItems_(-1)
-    , currentItem_(-1) { 
-    fullDraw();        
+/* ------------------------------------------------------------------------------ *//* Menu */
+
+MenuScreen::MenuScreen(const Display* display) 
+    : Screen(display) { 
+      
+}
+    
+void MenuScreen::fullDraw() {
+    display_->fullDrawMenu();
+    numItems_ = 3;
+    currentItem_ = 1;
+    prevItem_ = 1;
+    nextScreen_ = 0;
+    isDirty_ = false;
+}
+
+void MenuScreen::update() {
+    display_->changeMenuItem(currentItem_, prevItem_);
+    isDirty_ = false;
+}
+
+void MenuScreen::nextItem() {
+    prevItem_ = currentItem_;
+    if (currentItem_ < numItems_) currentItem_++;
+    isDirty_ = true;
+}
+
+void MenuScreen::prevItem() {
+    prevItem_ = currentItem_;
+    if (currentItem_ > 1) currentItem_--;
+    isDirty_ = true;
+}
+
+void MenuScreen::event() {
+    nextScreen_ = currentItem_;
+    isDirty_ = true;
+}
+
+/* ------------------------------------------------------------------------------ *//* Measure */
+
+MeasureScreen::MeasureScreen(const Display* display) 
+    : Screen(display) { 
+      
+}
+
+void MeasureScreen::fullDraw() {
+    display_->fullDrawMeasure();
+    numItems_ = 3;
+    currentItem_ = 0;
+    prevItem_ = 0;
+    nextScreen_ = 0;
+    currentSet_ = 0;
+    currentCell_ = 0;
+    isDirty_ = false;
+}
+
+void MeasureScreen::update() {
+    if (appContext.currentMode == Mode::MEASURE) {
+        display_->drawMeasureResult(currentCell_);
+    } else if (currentItem_ == 1) {
+        display_->changeMeasureSet(currentSet_);
+    } else {
+        display_->changeMeasureItem(currentItem_);
+    }
+    isDirty_ = false;
+}
+
+void MeasureScreen::nextItem() {
+    if (appContext.currentMode == Mode::MEASURE) {
+        if (currentCell_ < 30) currentCell_++;
+    } else if (currentItem_ == 1) {
+        if (currentSet_ < 20) currentSet_++;
+    } else {
+        if (currentItem_ < numItems_) currentItem_++;
+    }
+    isDirty_ = true;
+}
+
+void MeasureScreen::prevItem() {
+    if (appContext.currentMode == Mode::MEASURE) {
+        if (currentCell_ > 1) currentCell_--;
+    } else if (currentItem_ == 1) {
+        if (currentSet_ > 1) currentSet_--;
+    } else {
+        if (currentItem_ > 1) currentItem_--;
+    }
+    isDirty_ = true;
+}
+
+void MeasureScreen::event() {
+    if (appContext.currentMode == Mode::MEASURE) {
+        return;
+    } else if (currentItem_ == 1) {
+        return;
+    } else {
+        return;/*проверка item -ов*/
+    }
+    isDirty_ = true;
+}
+
+/* ------------------------------------------------------------------------------ *//* Showing */
+
+ShowingScreen::ShowingScreen(const Display* display) 
+    : Screen(display) { 
+      
+}
+
+void ShowingScreen::fullDraw() {
+  
+}
+
+void ShowingScreen::update() {
+  
+}
+
+void ShowingScreen::nextItem() {
+  
+}
+
+void ShowingScreen::prevItem() {
+  
+}
+
+void ShowingScreen::event() {
+  
+}
+
+
+/* ------------------------------------------------------------------------------ *//* Setting */
+
+
+SettingScreen::SettingScreen(const Display* display) 
+    : Screen(display) { 
+      
+}
+
+void SettingScreen::fullDraw() {
+  
+}
+
+void SettingScreen::update() {
+  
+}
+
+void SettingScreen::nextItem() {
+  
+}
+
+void SettingScreen::prevItem() {
+  
+}
+
+void SettingScreen::event() {
+  
 }

@@ -1,11 +1,11 @@
 #include "measurer.h"
-#include "Arduino.h"
 
-Measurer::Measurer() { 
-    Serial.begin(9600);
+Measurer::Measurer(const Link* link) 
+    : link_(link) { 
+   
 }
 
-//void Measurer::update(Data& data) {
+void Measurer::update(Data& data) {
 //    if (sendingRequest) {
 //	      sendingRequest = false;
 //        while(Serial.available()) Serial.read();   //clear buffer
@@ -23,7 +23,7 @@ Measurer::Measurer() {
 //            processResult(data);
 //        }
 //    }
-//}
+}
 //
 //void Measurer::sendPusk(Data& data) {
 //    Packet packet;
@@ -133,7 +133,7 @@ Measurer::Measurer() {
 //void Measurer::sendingRequired() {
 //    sendingRequest = true;
 //}
-//
-//bool Measurer::measureIsFinished() {
-//    return measureFinished;
-//}
+
+bool Measurer::measureIsFinished() {
+    return measureFinished;
+}

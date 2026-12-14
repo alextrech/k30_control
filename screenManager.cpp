@@ -5,19 +5,17 @@
 #include "display.h"
 #include "data.h"
 
-ScreenManager::ScreenManager(Data& data)
-    : data_(data)
-    , input_()
-    , display_()
-    , currentScreen_(MenuScreen(data_, display)) { 
-
+ScreenManager::ScreenManager(Screen* const* screens)
+    : screens_(screens)
+    , currentScreen_(0) { 
+    screens[currentScreen_]->fullDraw();
 }
 
 void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
 
     if (input.buttonPuskPressed()) {
-        //статус::иззмерение
-        currentScreen_.event();
+        //статус::измерение
+        screens_[currentScreen_]->event();
     }
 
 //    if (/*данные обновились*/) {
@@ -25,32 +23,33 @@ void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
 //    }
 
     if (input.encoderHold()) {
-        currentScreen_ = menuScreen(display_, data_);
+        changeScreen(0);
 //        redrawingRequired();
     }
 
     if (input.encoderTurnLeft()) {
-        currentScreen_.prevItem();
+        screens_[currentScreen_]->prevItem();
 //        redrawingRequired();
     }
 
     if (input.encoderTurnRight()) {
-        currentScreen_.nextItem();
+        screens_[currentScreen_]->nextItem();
 //        redrawingRequired();
     }
 
     if (input.encoderPressed()) {
-        currentScreen_.event();
+        screens_[currentScreen_]->event();
 //        redrawingRequired();
+    }
+
+    if (screens_[currentScreen_]->isDirty()) {
+        if (screens_[currentScreen_]->nextScreen()) {
+            changeScreen(screens_[currentScreen_]->nextScreen());
+        } else screens_[currentScreen_]->update();
     }
 }
 
-//void UI::redrawingRequired() {
-//    redrawRequest = true;
-//}
-//
-//bool UI::requestedRedrawing() {
-//    bool result = redrawRequest;
-//    redrawRequest = false;
-//    return result;
+void ScreenManager::changeScreen(int screen) {
+    currentScreen_ = screen;
+    screens_[currentScreen_]->fullDraw();
 }

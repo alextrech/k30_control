@@ -1,7 +1,7 @@
 #include "data.h"
 #include "Arduino.h"
 
-
+/*
 void ResultValues::setMeasureState(Mode type, MeasureState state, ErrorType err = ErrorType::NONE) {
 //    char* targetStr;
     switch (type) {

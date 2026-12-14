@@ -2,7 +2,7 @@
 
 enum class Mode {
     NONE,
-    MEASURE_ALL,
+    MEASURE,
     MEASURE_CELL,
     CALIBRATION,
     SHOW_SAVED
@@ -21,6 +21,7 @@ enum class ErrorType {
     NO_ANSWER
 };
 
+/*
 struct CellsPack {
 //    CellsPack(string name) {
 //      name = string
@@ -70,7 +71,7 @@ private:
 };
 */
 
-object Timers {
+class Timers {
 public:
     enum Type { TIMER_1, TIMER_2, TIMER_3, TIMER_4, TIMER_5 };
     void setTimer(Type type, int time);
@@ -98,13 +99,11 @@ private:
     bool checkedTimeoutTimer5_ = false;
 };
 
-object AppStateManager {
+class AppContext {
 public:
 
-private:
-    int currentMeasureCell = 0;
     Mode currentMode = Mode::NONE;
-};
+} appContext;
 
 struct Data {
 //    Mode currentMode = Mode::NONE;
