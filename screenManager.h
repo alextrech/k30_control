@@ -9,14 +9,11 @@ struct Data;
 class ScreenManager {
 public:
     ScreenManager(Screen* const* screens);
+    void init();
     void update(const Input& input, Measurer& measurer, Data& data);
 private:
     Screen* const* screens_;
     int currentScreen_;
-    Data& data_;
-    Input& input_;
-    Display& display_;
-
     void changeScreen(int screen);
     //    void updateScreen();
 };

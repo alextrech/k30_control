@@ -72,6 +72,7 @@ void MeasureScreen::update() {
 void MeasureScreen::nextItem() {
     if (appContext.currentMode == Mode::MEASURE) {
         if (currentCell_ < 30) currentCell_++;
+        else currentCell_ = 1;
     } else if (currentItem_ == 1) {
         if (currentSet_ < 20) currentSet_++;
     } else {

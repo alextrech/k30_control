@@ -1,9 +1,8 @@
 #include "link.h"
 #include "Arduino.h"
 
-Link::Link() {
+void Link::init() {
     Serial.begin(9600);
-  
 }
 
 //void Link::update(Data& data) {

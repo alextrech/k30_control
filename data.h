@@ -102,8 +102,10 @@ private:
 class AppContext {
 public:
 
-    Mode currentMode = Mode::NONE;
-} appContext;
+    Mode currentMode = Mode::MEASURE;
+};
+
+extern AppContext appContext;
 
 struct Data {
 //    Mode currentMode = Mode::NONE;

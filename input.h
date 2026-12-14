@@ -4,6 +4,7 @@
 class Input {
 public:
     Input();
+    void init();
     void update();
     bool buttonPuskPressed();
     bool encoderHold();

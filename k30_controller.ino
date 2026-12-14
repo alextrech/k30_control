@@ -11,17 +11,18 @@
 #include "screenManager.h"
 
 Data data;
-Link link = Link();
-Measurer measurer = Measurer(&link);
-Input input = Input();
-Display display = Display();
+Link link;
+Measurer measurer(&link);
+Input input;
+Display display;
 
-MenuScreen menuScreen = MenuScreen(&display);
+MenuScreen    menuScreen    = MenuScreen(&display);
+MeasureScreen measureScreen = MeasureScreen(&display);
 ShowingScreen showingScreen = ShowingScreen(&display);
 SettingScreen settingScreen = SettingScreen(&display);
-MeasureScreen measureScreen = MeasureScreen(&display);
 
-Screen* screens[] = {&menuScreen, &showingScreen, &settingScreen, &measureScreen};
+
+Screen* screens[] = {&menuScreen, &measureScreen, &settingScreen, &showingScreen};
 ScreenManager screenManager(screens);
 
 void setup(void) {
@@ -32,10 +33,14 @@ void setup(void) {
 //    EEPROM.get(ADRMEM_CLBR2, lastClbr2);
 //    data.calibrValues.setValues(lastClbr1, lastClbr2);
 //    data.calibrValues.saveValues();
+    link.init();
+    input.init();
+    display.init();
+    screenManager.init();
+    
 }
 
 void loop(void) {
-    
     if (measurer.measureIsFinished()) {
         input.update();
     }

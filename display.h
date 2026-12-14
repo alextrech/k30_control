@@ -6,7 +6,7 @@ enum class Mode;
 
 class Display {
 public:
-    Display();
+    void init();
     /* Menu */
     void fullDrawMenu();
     void changeMenuItem(int nextItem, int prevItem);

@@ -15,8 +15,7 @@ struct Packet {
 
 class Link {
 public:
-    Link();
-
+    void init();
 private:
     int errorSendingCount = 0;
     ErrorType err = ErrorType::NONE;

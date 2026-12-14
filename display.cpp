@@ -1,6 +1,6 @@
 #include "display.h"
 
-Display::Display() {
+void Display::init() {
     tft.init();
     tft.setRotation(1);                       // 480x320
     tft.fillScreen(TFT_BLACK);
@@ -69,7 +69,10 @@ void Display::fullDrawMeasure() {
 }
 
 void Display::drawMeasureResult(int cell) {
-  
+    int prevCell = cell - 1;
+    if (cell == 1) prevCell = 30;
+    drawMeasureCell(prevCell, false);
+    drawMeasureCell(cell, true);
 }
 
 void Display::changeMeasureSet(int set) {
@@ -82,8 +85,8 @@ void Display::changeMeasureItem(int item) {
 
 void Display::drawMeasureCell(int cell, bool isSelected) {
 
-    int x = constants.start + 56 * (cell%6);
-    int y = 49 + 47 * (cell%5);
+    int x = constants.start + 56 * ((cell-1)%6);
+    int y = 49 + 47 * ((cell-1)/6);
     int color;
     
     if (isSelected)

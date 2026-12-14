@@ -1,6 +1,8 @@
 #include "data.h"
 #include "Arduino.h"
 
+AppContext appContext;
+
 /*
 void ResultValues::setMeasureState(Mode type, MeasureState state, ErrorType err = ErrorType::NONE) {
 //    char* targetStr;

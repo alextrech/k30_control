@@ -7,8 +7,12 @@
 
 ScreenManager::ScreenManager(Screen* const* screens)
     : screens_(screens)
-    , currentScreen_(0) { 
-    screens[currentScreen_]->fullDraw();
+    , currentScreen_(1) { 
+    
+}
+
+void ScreenManager::init() {
+    screens_[currentScreen_]->fullDraw();
 }
 
 void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
