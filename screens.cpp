@@ -60,7 +60,11 @@ void MeasureScreen::fullDraw() {
 
 void MeasureScreen::update() {
     if (appContext.currentMode == Mode::MEASURE) {
-        display_->drawMeasureResult(currentCell_);
+        switch (currentCell_) {
+            case 1: display_->prepareForMeasure(); break;
+            case 30: display_->completeMeasure(); break;
+            default: display_->drawMeasureResult(currentCell_); break;
+        }
     } else if (currentItem_ == 1) {
         display_->changeMeasureSet(currentSet_);
     } else {
@@ -71,7 +75,7 @@ void MeasureScreen::update() {
 
 void MeasureScreen::nextItem() {
     if (appContext.currentMode == Mode::MEASURE) {
-        if (currentCell_ < 30) currentCell_++;
+        if (currentCell_ < 30) currentCell_++;    //
         else currentCell_ = 1;
     } else if (currentItem_ == 1) {
         if (currentSet_ < 20) currentSet_++;
@@ -94,7 +98,7 @@ void MeasureScreen::prevItem() {
 
 void MeasureScreen::event() {
     if (appContext.currentMode == Mode::MEASURE) {
-        return;
+        currentCell_ = 1;
     } else if (currentItem_ == 1) {
         return;
     } else {

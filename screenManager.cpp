@@ -18,8 +18,14 @@ void ScreenManager::init() {
 void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
 
     if (input.buttonPuskPressed()) {
-        //статус::измерение
-        screens_[currentScreen_]->event();
+        if (appContext.currentMode == Mode::NONE) {
+            if (currentScreen_ == 1) {  //measureScreen
+                appContext.currentMode = Mode::MEASURE;
+                data.resultValues.prepareForNew();
+                screens_[currentScreen_]->event();
+                measurer.startMeasure();
+            }
+        }
     }
 
 //    if (/*данные обновились*/) {
@@ -44,6 +50,12 @@ void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
     if (input.encoderPressed()) {
         screens_[currentScreen_]->event();
 //        redrawingRequired();
+    }
+
+    if (measurer.resultIsReady()) {
+        if (appContext.currentMode == Mode::MEASURE && currentScreen == 1) {  //measureScreen
+            screens_[currentScreen_]->nextItem();
+        }
     }
 
     if (screens_[currentScreen_]->isDirty()) {

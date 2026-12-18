@@ -13,6 +13,8 @@ public:
     //
     /* Measure */
     void fullDrawMeasure();
+    void prepareForMeasure();
+    void completeMeasure();
     void drawMeasureResult(int cell);
     void changeMeasureSet(int set);
     void changeMeasureItem(int item);

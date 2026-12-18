@@ -68,11 +68,19 @@ void Display::fullDrawMeasure() {
     }
 }
 
+void Display::prepareForMeasure() {
+    drawMeasureCell(1, true);
+}
+
+void Display::completeMeasure() {
+    //set result cell 30
+    drawMeasureCell(30, false);
+}
+
 void Display::drawMeasureResult(int cell) {
-    int prevCell = cell - 1;
-    if (cell == 1) prevCell = 30;
-    drawMeasureCell(prevCell, false);
-    drawMeasureCell(cell, true);
+    //set result cell
+    drawMeasureCell(cell, false);
+    drawMeasureCell(cell + 1, true);
 }
 
 void Display::changeMeasureSet(int set) {

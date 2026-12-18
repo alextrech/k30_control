@@ -114,6 +114,34 @@ int ResultValues::result(Mode type, int cell) {
 //    return countRepeatMeasureMode >= 5;
 //}
 
+*/
+
+ResultValues::ResultValues(String name) {
+    name_ = name;
+    prepareForNew();
+}
+
+void ResultValues::setValue(int cell, int value) {
+    if (cell >= 1 && cell <= 30) {
+        int result = value;
+        if (value < 500) result = -500;
+        if (value > 500) result = 500;
+        cells_[cell] = result;
+    }
+}
+
+int ResultValues::getResult(int cell) {
+    if (cell >= 1 && cell <= 30) {
+        return cells_[cell];
+    } else return -888;
+}
+
+void ResultValues::prepareForNew() {
+    for (int i = 0; i < 30; i++) {
+        cells_[i] = -999;
+    }
+}
+
 
 /*
 void CalibrValues::setMeasureState(MeasureState state, ErrorType err = ErrorType::NONE) {
@@ -220,7 +248,7 @@ bool Timers::timeout(Type type) {
     return false;
 }
 
-int Timers::lastTime(Type type) {
+int Timers::timeLeft(Type type) {
     switch (type) {
         case Type::TIMER_1: return (millis() - startTimer1_);
         case Type::TIMER_2: return (millis() - startTimer2_);

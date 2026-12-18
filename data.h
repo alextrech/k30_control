@@ -17,34 +17,23 @@ enum class MeasureState {
 enum class ErrorType { 
     NONE, 
     WRONG_SEND,
-    WRONG_PACKET,
+    WRONG_ANSWER,
     NO_ANSWER
-};
-
-/*
-struct CellsPack {
-//    CellsPack(string name) {
-//      name = string
-//    }
-//    
-//private:
-    string name = "nonamed";
-    int cellsResult[30] = 0;
 };
 
 class ResultValues {
 public:
-    void setMeasureState(Mode type, MeasureState state, ErrorType err = ErrorType::NONE);
-    void setValue(Mode type, int cell, int value);
-    MeasureState measureState(Mode type);
-    int result(Mode type, int cell);
+    ResultValues(String name);
+    void setValue(int cell, int value);
+    int result(int cell);
+    void prepareForNew();
 //    const char* resultAsStr(Mode type);
 //    bool isSingle();
 private:
+    String name_;
+    int cells_[30];
 //    void intToCharArray(const int n, char* str);
 //    char ubevalAsStr_[8] = "be.0000";
-    CellsPack allResult = CellsPack();
-    MeasureState allState = MeasureState::OK;
 //    Mode lastMeasureMode = Mode::NONE;
 //    int countRepeatMeasureMode = 5;
 };
@@ -77,7 +66,7 @@ public:
     void setTimer(Type type, int time);
     void resetTimer(Type type);
     bool timeout(Type type);
-    int lastTime(Type type);
+    int timeLeft(Type type);
     int timeTimer(Type type);
 private:
     bool isCheckedTimeoutTimer(Type type);
@@ -101,15 +90,15 @@ private:
 
 class AppContext {
 public:
-
     Mode currentMode = Mode::MEASURE;
+    ResultValues resultValues = ResultValues("Current");
 };
 
 extern AppContext appContext;
 
 struct Data {
 //    Mode currentMode = Mode::NONE;
-//    ResultValues resultValues = ResultValues();
+    
 //    CalibrValues calibrValues = CalibrValues();
 //    Timers timers = Timers();
 

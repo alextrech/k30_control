@@ -29,7 +29,6 @@ bool Input::encoderTurnLeft() {
 }
 
 bool Input::encoderTurnRight() {
-  return true;
     return control.turn() && (control.right() || control.rightH());
 }
 

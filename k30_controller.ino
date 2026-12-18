@@ -4,7 +4,6 @@
 #include <EEPROM.h>
 #include "data.h"
 #include "input.h"
-#include "link.h"
 #include "measurer.h"
 #include "display.h"
 #include "screens.h"
@@ -12,7 +11,7 @@
 
 Data data;
 Link link;
-Measurer measurer(&link);
+Measurer measurer;
 Input input;
 Display display;
 
@@ -34,7 +33,7 @@ void setup(void) {
 //    data.calibrValues.setValues(lastClbr1, lastClbr2);
 //    data.calibrValues.saveValues();
     link.init();
-    input.init();
+    measurer.init();
     display.init();
     screenManager.init();
     
