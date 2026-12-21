@@ -116,7 +116,7 @@ int ResultValues::result(Mode type, int cell) {
 
 */
 
-ResultValues::ResultValues(String name) {
+ResultValues::ResultValues(char* name) {
     name_ = name;
     prepareForNew();
 }
@@ -130,7 +130,7 @@ void ResultValues::setValue(int cell, int value) {
     }
 }
 
-int ResultValues::getResult(int cell) {
+int ResultValues::value(int cell) {
     if (cell >= 1 && cell <= 30) {
         return cells_[cell];
     } else return -888;
@@ -138,8 +138,17 @@ int ResultValues::getResult(int cell) {
 
 void ResultValues::prepareForNew() {
     for (int i = 0; i < 30; i++) {
-        cells_[i] = -999;
+        cells_[i] = 0;
     }
+    currentState_ = MeasureState::EMPTY;
+}
+
+void ResultValues::setState(MeasureState state) {
+    currentState_ = state;
+}
+
+MeasureState ResultValues::state() {
+    return currentState_;
 }
 
 
@@ -241,7 +250,7 @@ void Timers::resetTimer(Type type) {
 
 bool Timers::timeout(Type type) {
     if (isCheckedTimeoutTimer(type)) return false;
-    if (lastTime(type) > timeTimer(type)) {
+    if (timeLeft(type) > timeTimer(type)) {
         setCheckedTimeoutTimer(type, true);
         return true;
     }

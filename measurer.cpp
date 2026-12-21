@@ -8,21 +8,29 @@ void Measurer::init() {
 void Measurer::update(Data& data) {
     if (!measureFinished_) {
         if (checkResult()) {
-            if (err_ == ErrorType::NONE) {    //
+            if (err_ == ErrorType::NONE) {
                 processResult(data);
                 resultReady_ = true;
-                if (currentCell == 30) {
+                if (currentCell_ == 30) {
+                    appContext.resultValues.setState(MeasureState::READY);
                     measureFinished_ = true;
+                    appContext.currentMode = Mode::NONE;   //TODO("перенести в более правильное место если нужно")
                 } else {
                     currentCell_++;
                     sendPusk(currentCell_);
                 }
+            } else {
+                appContext.resultValues.setState(MeasureState::ERR);
+                resultReady_ = true;
+                measureFinished_ = true;
             }
         }
     }
 }
 
 void Measurer::startMeasure() {
+    if (appContext.resultValues.state() != MeasureState::EMPTY) return      //TODO("что делать в этом случае?")
+    appContext.resultValues.setState(MeasureState::PROCESS);
     currentCell_ = 1;
     measureFinished_ = false;
     resultReady_ = false;
@@ -32,7 +40,7 @@ void Measurer::startMeasure() {
 
 
 
-void Link::sendPusk(int cell/*int measureId*/) {    
+void Measurer::sendPusk(int cell/*int measureId*/) {    
     Packet packet;
     /*packet.measureId = measureId;*/
     packet.mode = appContext.currentMode;
@@ -47,15 +55,17 @@ void Link::sendPusk(int cell/*int measureId*/) {
     Timers.setTimer(Timers::Type::TIMER_1, 3000);
 }
 
-bool Link::checkResult() {
+bool Measurer::checkResult() {
     if (Timers.timeout(Timers::Type::TIMER_1)) {
         err_ = ErrorType::NO_ANSWER;
         return true;
     } else {
         err_ = listen();
         if (err_ == ErrorType::NONE) {                   //если ошибок нету
-            if(inputPacket.error)                       //если измерителю пришел неправильный пакет
+            if (inputPacket.error)                       //если измерителю пришел неправильный пакет
                 err_ = ErrorType::WRONG_SEND;
+            /*if (inputPacket.measureID != currentMeasureID_) 
+                err_ = ErrorType::WRONG_ANSWER;*/
             return true;
         } else if (err_ == ErrorType::WRONG_ANSWER) {    //если пришел неправильный пакет
             return true;
@@ -64,21 +74,12 @@ bool Link::checkResult() {
     return false;
 }
 
-//
-//void Measurer::processResult(Data& data) {
-//    switch (data.currentMode) {
-//        case Mode::MEASURE_ALL:
-//            if (err == ErrorType::NONE) {
-//                data.resultValues.setValue(data.currentMode, inputPacket.cell, inputPacket.result);
-//                if (inputPacket.cell >= 30) {
-//                    data.resultValues.setMeasureState(data.currentMode, MeasureState::OK);
-//                    measureFinished = true;
-//                }
-//            } else {
-//                data.resultValues.setMeasureState(data.currentMode, MeasureState::ERR, err);
-//                measureFinished = true;
-//            }
-//            break;
+
+void Measurer::processResult(Data& data) {
+    switch (appContext.currentMode) {
+        case Mode::MEASURE:
+            appContext.resultValues.setValue(currentCell_, inputPacket.result);
+            break;
 //        case Mode::MEASURE_CELL:
 //            if (err == ErrorType::NONE) {
 //                data.resultValues.setValue(data.currentMode, inputPacket.cell, inputPacket.result);
@@ -88,18 +89,18 @@ bool Link::checkResult() {
 //            }
 //            measureFinished = true;
 //            break;
-////        case Mode::CALIBRATION:
-////            if (err == ErrorType::NONE) {
-////                data.calibrValues.setMeasureState(MeasureState::OK);
-////                data.calibrValues.setValues(inputPacket.clbr1, inputPacket.clbr2);
-////            } else {
-////                data.calibrValues.setMeasureState(MeasureState::ERR, err);
-////                data.timers.setTimer(Timers::Type::TIMER_2, 3000);
-////            }
-////            break;
-//    }
-////    data.setProcessPercent(100);
-//}
+//        case Mode::CALIBRATION:
+//            if (err == ErrorType::NONE) {
+//                data.calibrValues.setMeasureState(MeasureState::OK);
+//                data.calibrValues.setValues(inputPacket.clbr1, inputPacket.clbr2);
+//            } else {
+//                data.calibrValues.setMeasureState(MeasureState::ERR, err);
+//                data.timers.setTimer(Timers::Type::TIMER_2, 3000);
+//            }
+//            break;
+    }
+//    data.setProcessPercent(100);
+}
 
 ErrorType Measurer::listen() {
     while (Serial.available()) {

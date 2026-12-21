@@ -32,7 +32,7 @@ private:
     bool sendingRequest = false;
     Packet inputPacket;
     void sendPusk(/*int measureId*/);
-    bool waitResult(Data& data);
+    bool checkResult();
     void processResult(Data& data);
     ErrorType listen();
 };

@@ -9,9 +9,10 @@ enum class Mode {
 };
 
 enum class MeasureState { 
-    OK, 
+    READY, 
+    EMPTY,
     ERR, 
-    PROCESS 
+    PROCESS
 };
 
 enum class ErrorType { 
@@ -23,19 +24,23 @@ enum class ErrorType {
 
 class ResultValues {
 public:
-    ResultValues(String name);
+    ResultValues(char* name);
     void setValue(int cell, int value);
+    int value(int cell);
     int result(int cell);
     void prepareForNew();
+    void setState(MeasureState state);
+    MeasureState state();
 //    const char* resultAsStr(Mode type);
 //    bool isSingle();
 private:
-    String name_;
+    char* name_;
     int cells_[30];
 //    void intToCharArray(const int n, char* str);
 //    char ubevalAsStr_[8] = "be.0000";
 //    Mode lastMeasureMode = Mode::NONE;
 //    int countRepeatMeasureMode = 5;
+    MeasureState currentState_ = MeasureState::EMPTY;
 };
 
 /*

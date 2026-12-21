@@ -36,7 +36,8 @@ void setup(void) {
     measurer.init();
     display.init();
     screenManager.init();
-    
+
+    appContext.resultValues.prepareForNew();
 }
 
 void loop(void) {
