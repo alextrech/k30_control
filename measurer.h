@@ -31,8 +31,10 @@ private:
     bool measureFinished_ = true;
     bool sendingRequest = false;
     Packet inputPacket;
-    void sendPusk(/*int measureId*/);
+    void sendPusk(int cell/*int measureId*/);
     bool checkResult();
     void processResult(Data& data);
     ErrorType listen();
+    uint8_t index_ = 0;
+    uint8_t calcCRC(const Packet& p);
 };

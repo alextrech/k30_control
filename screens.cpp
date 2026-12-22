@@ -11,7 +11,7 @@ MenuScreen::MenuScreen(const Display* display)
     
 void MenuScreen::fullDraw() {
     display_->fullDrawMenu();
-    numItems_ = 3;
+    numItems_ = 4;
     currentItem_ = 1;
     prevItem_ = 1;
     nextScreen_ = 0;

@@ -7,7 +7,7 @@
 
 ScreenManager::ScreenManager(Screen* const* screens)
     : screens_(screens)
-    , currentScreen_(1) { 
+    , currentScreen_(0) { 
     
 }
 
@@ -17,14 +17,12 @@ void ScreenManager::init() {
 
 void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
 
-    if (input.buttonPuskPressed()) {
-        if (appContext.currentMode == Mode::NONE) {
-            if (currentScreen_ == 1) {  //measureScreen
-                appContext.currentMode = Mode::MEASURE;
-                data.resultValues.prepareForNew();
-                screens_[currentScreen_]->event();
-                measurer.startMeasure();
-            }
+    if (appContext.currentMode == Mode::NONE && input.buttonPuskPressed()) {
+        if (currentScreen_ == 1) {  //measureScreen
+            appContext.currentMode = Mode::MEASURE;
+            appContext.resultValues.prepareForNew();
+            screens_[currentScreen_]->event();
+            measurer.startMeasure();
         }
     }
 
@@ -53,7 +51,7 @@ void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
     }
 
     if (measurer.resultIsReady()) {
-        if (appContext.currentMode == Mode::MEASURE && currentScreen == 1) {  //measureScreen
+        if (appContext.currentMode == Mode::MEASURE && currentScreen_ == 1) {  //measureScreen
             screens_[currentScreen_]->nextItem();
         }
     }

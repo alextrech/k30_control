@@ -52,11 +52,11 @@ void Measurer::sendPusk(int cell/*int measureId*/) {
     while(Serial.available()) Serial.read();   //clear buffer
     Serial.write(reinterpret_cast<uint8_t*>(&packet), sizeof(packet));
     
-    Timers.setTimer(Timers::Type::TIMER_1, 3000);
+    timers.setTimer(Timers::Type::TIMER_1, 3000);
 }
 
 bool Measurer::checkResult() {
-    if (Timers.timeout(Timers::Type::TIMER_1)) {
+    if (timers.timeout(Timers::Type::TIMER_1)) {
         err_ = ErrorType::NO_ANSWER;
         return true;
     } else {
@@ -114,7 +114,7 @@ ErrorType Measurer::listen() {
             if(inputPacket.crc == calcCRC(inputPacket))
                 return ErrorType::NONE;
             else 
-                return ErrorType::WRONG_PACKET;
+                return ErrorType::WRONG_ANSWER;
         }
     }
     return ErrorType::NO_ANSWER;

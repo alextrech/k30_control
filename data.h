@@ -93,9 +93,11 @@ private:
     bool checkedTimeoutTimer5_ = false;
 };
 
+extern Timers timers;
+
 class AppContext {
 public:
-    Mode currentMode = Mode::MEASURE;
+    Mode currentMode = Mode::NONE;
     ResultValues resultValues = ResultValues("Current");
 };
 

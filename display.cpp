@@ -2,13 +2,14 @@
 
 void Display::init() {
     tft.init();
-    tft.setRotation(1);                       // 480x320
+    tft.setRotation(3);                       // 480x320
     tft.fillScreen(TFT_BLACK);
 }
 
 /* ------------------------------------------------------------------------------ *//* Menu */
 
 void Display::fullDrawMenu() {
+    tft.fillScreen(TFT_BLACK);    //TODO("вынести в функцию с частичной очисткой")
     drawPersistent();
     drawHeader();
     drawFooter();
@@ -54,12 +55,13 @@ void Display::drawMenuItem(int item, bool isSelected) {
             w = constants.end - x; h = 100;
             break;
     }
-    tft.fillRoundRect(x, y, w, h, 15, color);
+    tft.drawRoundRect(x, y, w, h, 15, color);
 }
 
 /* ------------------------------------------------------------------------------ *//* Measure */
 
 void Display::fullDrawMeasure() {
+    tft.fillScreen(TFT_BLACK);    //TODO("вынести в функцию с частичной очисткой")
     drawPersistent();
     drawHeader();
     drawFooter();
@@ -102,7 +104,7 @@ void Display::drawMeasureCell(int cell, bool isSelected) {
     else
         color = TFT_DARKGREY;
 
-    tft.fillRoundRect(x, y, 54, 45, 4, color);
+    tft.drawRoundRect(x, y, 54, 45, 4, color);
 
 }
 

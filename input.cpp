@@ -1,8 +1,8 @@
 #include "input.h"
 
 Input::Input()
-    : control(5, 7, 9)
-    , puskBtn(3) {
+    : control(17, 15, 19)
+    , puskBtn(21) {
 
 }
 

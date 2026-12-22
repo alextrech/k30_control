@@ -10,7 +10,6 @@
 #include "screenManager.h"
 
 Data data;
-Link link;
 Measurer measurer;
 Input input;
 Display display;
@@ -32,7 +31,7 @@ void setup(void) {
 //    EEPROM.get(ADRMEM_CLBR2, lastClbr2);
 //    data.calibrValues.setValues(lastClbr1, lastClbr2);
 //    data.calibrValues.saveValues();
-    link.init();
+
     measurer.init();
     display.init();
     screenManager.init();
