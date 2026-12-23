@@ -32,22 +32,18 @@ void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
 
     if (input.encoderHold()) {
         changeScreen(0);
-//        redrawingRequired();
     }
 
     if (input.encoderTurnLeft()) {
         screens_[currentScreen_]->prevItem();
-//        redrawingRequired();
     }
 
     if (input.encoderTurnRight()) {
         screens_[currentScreen_]->nextItem();
-//        redrawingRequired();
     }
 
     if (input.encoderPressed()) {
-        screens_[currentScreen_]->event();
-//        redrawingRequired();
+        screens_[currentScreen_]->event();\
     }
 
     if (measurer.resultIsReady()) {
@@ -60,6 +56,10 @@ void ScreenManager::update(const Input& input, Measurer& measurer, Data& data) {
         if (screens_[currentScreen_]->nextScreen()) {
             changeScreen(screens_[currentScreen_]->nextScreen());
         } else screens_[currentScreen_]->update();
+    }
+
+    if (appContext.currentMode == Mode::MEASURE && measurer.measureIsFinished()) {
+        appContext.currentMode = Mode::NONE;
     }
 }
 

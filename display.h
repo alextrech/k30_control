@@ -13,9 +13,10 @@ public:
     //
     /* Measure */
     void fullDrawMeasure();
-    void prepareForMeasure();
-    void completeMeasure();
+    void changeMeasureCell(int nextCell, int prevCell);
     void drawMeasureResult(int cell);
+    int getXCell(int cell);
+    int getYCell(int cell);
     void changeMeasureSet(int set);
     void changeMeasureItem(int item);
     //

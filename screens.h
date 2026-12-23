@@ -54,6 +54,7 @@ public:
 private: 
     int currentSet_;
     int currentCell_;
+    int nextCell_;
 };
 
 /* ------------------------------------------------------------------------------ *//* Showing */

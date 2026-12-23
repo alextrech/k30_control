@@ -1,4 +1,5 @@
 #include "display.h"
+#include "stringsContent.h"
 
 void Display::init() {
     tft.init();
@@ -67,22 +68,44 @@ void Display::fullDrawMeasure() {
     drawFooter();
     for (int i = 1; i <= 30; i++) {
         drawMeasureCell(i, false);
+        tft.drawNumber(i, getXCell(i) + 5, getYCell(i) + 10, 2);
     }
-}
-
-void Display::prepareForMeasure() {
-    drawMeasureCell(1, true);
-}
-
-void Display::completeMeasure() {
-    //set result cell 30
-    drawMeasureCell(30, false);
 }
 
 void Display::drawMeasureResult(int cell) {
     //set result cell
-    drawMeasureCell(cell, false);
-    drawMeasureCell(cell + 1, true);
+    tft.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
+    tft.setTextPadding(tft.textWidth("000", 4));
+    if (appContext.resultValues.state() == MeasureState::ERR)
+        tft.drawString("err\0", getXCell(cell) + 5, getYCell(cell) + 30, 4);
+    else
+        tft.drawNumber(appContext.resultValues.value(cell), getXCell(cell) + 5, getYCell(cell) + 30, 4);
+}
+
+void Display::changeMeasureCell(int nextCell, int prevCell) {
+    drawMeasureCell(prevCell, false);
+    if (nextCell != 0)
+        drawMeasureCell(nextCell, true);
+}
+
+void Display::drawMeasureCell(int cell, bool isSelected) {
+
+    int color;
+    
+    if (isSelected)
+        color = TFT_YELLOW;
+    else
+        color = TFT_DARKGREY;
+
+    tft.drawRoundRect(getXCell(cell), getYCell(cell), 54, 45, 4, color);
+}
+
+int Display::getXCell(int cell) {
+    return constants.start + 56 * ((cell-1)%6);
+}
+
+int Display::getYCell(int cell) {
+    return 49 + 47 * ((cell-1)/6);
 }
 
 void Display::changeMeasureSet(int set) {
@@ -91,21 +114,6 @@ void Display::changeMeasureSet(int set) {
 
 void Display::changeMeasureItem(int item) {
   
-}
-
-void Display::drawMeasureCell(int cell, bool isSelected) {
-
-    int x = constants.start + 56 * ((cell-1)%6);
-    int y = 49 + 47 * ((cell-1)/6);
-    int color;
-    
-    if (isSelected)
-        color = TFT_YELLOW;
-    else
-        color = TFT_DARKGREY;
-
-    tft.drawRoundRect(x, y, 54, 45, 4, color);
-
 }
 
 /* ------------------------------------------------------------------------------ *//* Persist */

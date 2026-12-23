@@ -125,7 +125,7 @@ ResultValues::ResultValues(char* name) {
 void ResultValues::setValue(int cell, int value) {
     if (cell >= 1 && cell <= 30) {
         int result = value;
-        if (value < 500) result = -500;
+        if (value < 0) result = -500;
         if (value > 500) result = 500;
         cells_[cell] = result;
     }

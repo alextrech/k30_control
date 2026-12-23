@@ -14,7 +14,6 @@ void Measurer::update(Data& data) {
                 if (currentCell_ == 30) {
                     appContext.resultValues.setState(MeasureState::READY);
                     measureFinished_ = true;
-                    appContext.currentMode = Mode::NONE;   //TODO("перенести в более правильное место если нужно")
                 } else {
                     currentCell_++;
                     sendPusk(currentCell_);
@@ -56,6 +55,10 @@ void Measurer::sendPusk(int cell/*int measureId*/) {
 }
 
 bool Measurer::checkResult() {
+//-test
+err_ == ErrorType::NONE;
+return true;
+//-
     if (timers.timeout(Timers::Type::TIMER_1)) {
         err_ = ErrorType::NO_ANSWER;
         return true;
@@ -79,6 +82,9 @@ void Measurer::processResult(Data& data) {
     switch (appContext.currentMode) {
         case Mode::MEASURE:
             appContext.resultValues.setValue(currentCell_, inputPacket.result);
+//-test
+appContext.resultValues.setValue(currentCell_, random(100, 250));
+//-
             break;
 //        case Mode::MEASURE_CELL:
 //            if (err == ErrorType::NONE) {

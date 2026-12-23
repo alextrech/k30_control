@@ -55,15 +55,18 @@ void MeasureScreen::fullDraw() {
     nextScreen_ = 0;
     currentSet_ = 0;
     currentCell_ = 0;
+    nextCell_ = 0;
     isDirty_ = false;
 }
 
 void MeasureScreen::update() {
     if (appContext.currentMode == Mode::MEASURE) {
-        switch (currentCell_) {
-            case 1: display_->prepareForMeasure(); break;
-            case 30: display_->completeMeasure(); break;
-            default: display_->drawMeasureResult(currentCell_); break;
+        if (nextCell_ == 1) 
+            display_->changeMeasureCell(1, 1);
+        else {
+            display_->drawMeasureResult(currentCell_);
+            if (appContext.resultValues.state() != MeasureState::ERR) 
+                display_->changeMeasureCell(nextCell_, currentCell_);
         }
     } else if (currentItem_ == 1) {
         display_->changeMeasureSet(currentSet_);
@@ -75,8 +78,9 @@ void MeasureScreen::update() {
 
 void MeasureScreen::nextItem() {
     if (appContext.currentMode == Mode::MEASURE) {
-        if (currentCell_ < 30) currentCell_++;    //
-        else currentCell_ = 1;
+        currentCell_ = nextCell_;
+        if (nextCell_ < 30) nextCell_++;    //
+        else nextCell_ = 0;
     } else if (currentItem_ == 1) {
         if (currentSet_ < 20) currentSet_++;
     } else {
@@ -87,7 +91,7 @@ void MeasureScreen::nextItem() {
 
 void MeasureScreen::prevItem() {
     if (appContext.currentMode == Mode::MEASURE) {
-        if (currentCell_ > 1) currentCell_--;
+        
     } else if (currentItem_ == 1) {
         if (currentSet_ > 1) currentSet_--;
     } else {
@@ -98,7 +102,8 @@ void MeasureScreen::prevItem() {
 
 void MeasureScreen::event() {
     if (appContext.currentMode == Mode::MEASURE) {
-        currentCell_ = 1;
+        currentCell_ = 0;
+        nextCell_ = 1;
     } else if (currentItem_ == 1) {
         return;
     } else {
