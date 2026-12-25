@@ -54,7 +54,7 @@ void MeasureScreen::fullDraw() {
     prevItem_ = 0;
     nextScreen_ = 0;
     currentSet_ = 0;
-    currentCell_ = 0;
+    currentCell_ = 30;
     nextCell_ = 0;
     isDirty_ = false;
 }
@@ -62,12 +62,16 @@ void MeasureScreen::fullDraw() {
 void MeasureScreen::update() {
     if (appContext.currentMode == Mode::MEASURE) {
         if (nextCell_ == 1) 
-            display_->changeMeasureCell(1, 1);
+            display_->changeMeasureCell(nextCell_, currentCell_);
         else {
             display_->drawMeasureResult(currentCell_);
-            if (appContext.resultValues.state() != MeasureState::ERR) 
+            if (appContext.resultValues.state() != MeasureState::ERR) {
                 display_->changeMeasureCell(nextCell_, currentCell_);
+            }
         }
+        Serial.print("changeMeasureCell");
+        Serial.print("cur: " + (String)currentCell_);
+        Serial.println(" next: " + (String)nextCell_);
     } else if (currentItem_ == 1) {
         display_->changeMeasureSet(currentSet_);
     } else {
@@ -80,7 +84,14 @@ void MeasureScreen::nextItem() {
     if (appContext.currentMode == Mode::MEASURE) {
         currentCell_ = nextCell_;
         if (nextCell_ < 30) nextCell_++;    //
-        else nextCell_ = 0;
+        else {
+            nextCell_ = 0;
+            currentCell_ = 30;
+        }
+
+        Serial.print("nextItem");
+        Serial.print("cur: " + (String)currentCell_);
+        Serial.println(" next: " + (String)nextCell_);
     } else if (currentItem_ == 1) {
         if (currentSet_ < 20) currentSet_++;
     } else {
@@ -102,8 +113,11 @@ void MeasureScreen::prevItem() {
 
 void MeasureScreen::event() {
     if (appContext.currentMode == Mode::MEASURE) {
-        currentCell_ = 0;
         nextCell_ = 1;
+
+        Serial.print("event");
+        Serial.print("cur: " + (String)currentCell_);
+        Serial.println(" next: " + (String)nextCell_);
     } else if (currentItem_ == 1) {
         return;
     } else {
@@ -120,7 +134,7 @@ ShowingScreen::ShowingScreen(const Display* display)
 }
 
 void ShowingScreen::fullDraw() {
-  
+
 }
 
 void ShowingScreen::update() {
@@ -136,7 +150,7 @@ void ShowingScreen::prevItem() {
 }
 
 void ShowingScreen::event() {
-  
+    
 }
 
 
@@ -149,21 +163,36 @@ SettingScreen::SettingScreen(const Display* display)
 }
 
 void SettingScreen::fullDraw() {
-  
+    display_->fullDrawSetting();
+    numItems_ = 2;
+    currentItem_ = 2;
+    prevItem_ = 2;
+    isDirty_ = false;
 }
 
 void SettingScreen::update() {
-  
+    if (appContext.currentMode == Mode::CALIBRATION) {
+        display_->updateCalibration();
+    } else display_->changeCalibrationItem(currentItem_, prevItem_);
+    isDirty_ = false;
 }
 
 void SettingScreen::nextItem() {
-  
+    prevItem_ = currentItem_;
+    if (currentItem_ < numItems_) currentItem_++;
+    isDirty_ = true;
 }
 
 void SettingScreen::prevItem() {
-  
+    prevItem_ = currentItem_;
+    if (currentItem_ > 1) currentItem_--;
+    isDirty_ = true;
 }
 
 void SettingScreen::event() {
-  
+    if (appContext.currentMode == Mode::NONE) {
+        switch (currentItem_) {
+            case 1: 
+        }
+    }
 }

@@ -32,6 +32,7 @@ void Display::drawMenuItem(int item, bool isSelected) {
     int w;
     int h;
     int color;
+    char* name;
 
     if (isSelected)
         color = TFT_YELLOW;
@@ -42,6 +43,7 @@ void Display::drawMenuItem(int item, bool isSelected) {
         case 1: 
             x = constants.start; y = 60;
             w = 250; h = 100;
+            name = "measure\0";
             break;
         case 2: 
             x = 275 + 20; y = 60;
@@ -50,13 +52,16 @@ void Display::drawMenuItem(int item, bool isSelected) {
         case 3: 
             x = constants.start; y = 180;
             w = 300; h = 100;
+            name = "calibration\0";
             break;
         case 4: 
             x = 325 + 20; y = 180;
             w = constants.end - x; h = 100;
             break;
     }
-    tft.drawRoundRect(x, y, w, h, 15, color);
+    //tft.drawRoundRect(x, y, w, h, 15, color);
+    tft.drawRect(x, y, w, h, color);
+    tft.drawString(name, x + 10, y + 20, 2);
 }
 
 /* ------------------------------------------------------------------------------ *//* Measure */
@@ -73,7 +78,6 @@ void Display::fullDrawMeasure() {
 }
 
 void Display::drawMeasureResult(int cell) {
-    //set result cell
     tft.setTextColor(TFT_LIGHTGREY, TFT_BLACK);
     tft.setTextPadding(tft.textWidth("000", 4));
     if (appContext.resultValues.state() == MeasureState::ERR)
@@ -97,7 +101,8 @@ void Display::drawMeasureCell(int cell, bool isSelected) {
     else
         color = TFT_DARKGREY;
 
-    tft.drawRoundRect(getXCell(cell), getYCell(cell), 54, 45, 4, color);
+    //tft.drawRoundRect(getXCell(cell), getYCell(cell), 54, 45, 4, color);
+    tft.drawRect(getXCell(cell), getYCell(cell), 54, 45, color);
 }
 
 int Display::getXCell(int cell) {
@@ -114,6 +119,67 @@ void Display::changeMeasureSet(int set) {
 
 void Display::changeMeasureItem(int item) {
   
+}
+
+/* ------------------------------------------------------------------------------ *//* Setting */
+
+void Display::fullDrawSetting() {
+    tft.fillScreen(TFT_BLACK);    //TODO("вынести в функцию с частичной очисткой")
+    drawPersistent();
+    drawHeader();
+    drawFooter();
+
+    tft.drawRect(constants.start, 60, constants.end - constants.start, 100, TFT_DARKGREY);
+    
+    tft.setTextColor(TFT_LIGHTGREY);
+    tft.drawString("caliration", constants.start + 10, 80, 2);
+
+    tft.drawString("channel 1:", constants.start + 10, 110, 4);
+    tft.drawString("channel 2:", constants.start + 10, 140, 4);
+
+    tft.drawString("current", 165, 80, 2);
+    tft.setTextDatum(CR_DATUM);
+    tft.drawString("measured", constants.end - 10, 80, 2);
+    tft.setTextDatum(CL_DATUM);
+
+    tft.setTextColor(TFT_WHITE);
+    tft.drawNumber(356, 165, 110, 4);
+    tft.drawNumber(268, 165, 140, 4);
+
+    tft.setTextDatum(CR_DATUM);
+    tft.setTextColor(TFT_SKYBLUE);
+    tft.drawString("---", constants.end - 10, 110, 4);
+    tft.drawString("---", constants.end - 10, 140, 4);
+    
+    tft.setTextDatum(CC_DATUM);
+    tft.setTextColor(TFT_RED);
+    tft.drawString("Cancel", xCntrClbrBtnCNCL, yCntrClbrBtns, 2);
+    tft.setTextColor(TFT_GREENYELLOW);
+    tft.drawString("Save", xCntrClbrBtnSAVE, yCntrClbrBtns, 2);
+    
+    tft.setTextDatum(CL_DATUM);
+
+    
+}
+
+void Display::updateCalibration() {
+    
+}
+
+void Display::changeCalibrationIten(int nextItem, int prevItem) {
+    drawCalibrationItem(prevItem, false);
+    drawCalibrationItem(nextItem, true);
+}
+
+void Display::drawCalibrationItem(int item, bool isSelected) {
+    switch (item) {
+        case 1: 
+            tft.drawRect(xCntrClbrBtnCNCL-50, yCntrClbrBtns-15, 100, 30, isSelected ? TFT_RED : TFT_DARKGREY);
+            break;
+        case 2: 
+            tft.drawRect(xCntrClbrBtnSAVE-50, yCntrClbrBtns-15, 100, 30, isSelected ? TFT_GREENYELLOW : TFT_DARKGREY);
+            break;
+    }
 }
 
 /* ------------------------------------------------------------------------------ *//* Persist */

@@ -1,5 +1,6 @@
 #include "data.h"
 #include "Arduino.h"
+#include <EEPROM.h>
 
 Timers timers;
 AppContext appContext;
@@ -127,13 +128,13 @@ void ResultValues::setValue(int cell, int value) {
         int result = value;
         if (value < 0) result = -500;
         if (value > 500) result = 500;
-        cells_[cell] = result;
+        cells_[cell-1] = result;
     }
 }
 
 int ResultValues::value(int cell) {
     if (cell >= 1 && cell <= 30) {
-        return cells_[cell];
+        return cells_[cell-1];
     } else return -888;
 }
 
@@ -153,65 +154,54 @@ MeasureState ResultValues::state() {
 }
 
 
-/*
-void CalibrValues::setMeasureState(MeasureState state, ErrorType err = ErrorType::NONE) {
-    
-    calibrState_ = state;
-    
-    switch (state) {
-        case MeasureState::OK:
-            setValues(savedClbr1_, savedClbr2_);
-            break;
-        case MeasureState::ERR:
-            clbr1AsStr_[0] = 'e';               clbr2AsStr_[0] = 'e';
-            clbr1AsStr_[1] = 'r';               clbr2AsStr_[1] = 'r';
-            clbr1AsStr_[2] = 'r';               clbr2AsStr_[2] = 'r';
-            clbr1AsStr_[3] = 'o';               clbr2AsStr_[3] = 'o';
-            clbr1AsStr_[4] = 'r';               clbr2AsStr_[4] = 'r';
-            clbr1AsStr_[5] = ' ';               clbr2AsStr_[5] = ' ';
-            clbr1AsStr_[6] = '0' + (int)err;    clbr2AsStr_[6] = '0' + (int)err;
-            clbr1AsStr_[7] = '\0';              clbr2AsStr_[7] = '\0';
-          break;
-        case MeasureState::PROCESS:
-            clbr1AsStr_[0] = 'p';               clbr2AsStr_[0] = 'p';
-            clbr1AsStr_[1] = 'r';               clbr2AsStr_[1] = 'r';
-            clbr1AsStr_[2] = 'o';               clbr2AsStr_[2] = 'o';
-            clbr1AsStr_[3] = 'c';               clbr2AsStr_[3] = 'c';
-            clbr1AsStr_[4] = 'e';               clbr2AsStr_[4] = 'e';
-            clbr1AsStr_[5] = 's';               clbr2AsStr_[5] = 's';
-            clbr1AsStr_[6] = 's';               clbr2AsStr_[6] = 's';
-            clbr1AsStr_[7] = '\0';              clbr2AsStr_[7] = '\0';
-          break;
+
+
+
+int CalibrValues::savedValue(Type type) {
+    if (savedState_ == MeasureState::EMPTY) {
+        EEPROM.get(ADRMEM_CLBR1, savedClbr1_);
+        EEPROM.get(ADRMEM_CLBR2, savedClbr2_);
+        savedState_ = MeasureState::READY;
     }
+    
+    if (type == Type::CLBR_1) return savedClbr1_;
+    else                      return savedClbr2_;
 }
 
-int CalibrValues::value(Type type) {
-    if (type == Type::CLBR_1) return clbr1_;
-    else                      return clbr2_;
+int CalibrValues::tempValue(Type type) {
+    if (type == Type::CLBR_1) return tempClbr1_;
+    else                      return tempClbr2_;
 }
 
-void CalibrValues::setValues(int clbr1, int clbr2) {
+void CalibrValues::setTempValues(int clbr1, int clbr2) {
     if (clbr1 > 9999) clbr1 = 9999;
     else if (clbr1 < 0) clbr1 = 0;
     
     if (clbr2 > 9999) clbr2 = 9999;
     else if (clbr2 < 0) clbr2 = 0;
     
-    clbr1_ = clbr1;
-    clbr2_ = clbr2;
-    intToCharArray(clbr1_, clbr1AsStr_);
-    intToCharArray(clbr2_, clbr2AsStr_);
+    tempClbr1_ = clbr1;
+    tempClbr2_ = clbr2;
 }
 
 void CalibrValues::saveValues() {
-    savedClbr1_ = clbr1_;
-    savedClbr2_ = clbr2_;
+    savedClbr1_ = tempClbr1_;
+    savedClbr2_ = tempClbr2_;
+    tempClbr1_ = 0;
+    tempClbr2_ = 0;
+    EEPROM.put(ADRMEM_CLBR1, savedClbr1_);
+    EEPROM.put(ADRMEM_CLBR2, savedClbr2_);
+    savedState_ = MeasureState::READY;
 }
 
-MeasureState CalibrValues::measureState() {
-    return calibrState_;
+void CalibrValues::setState(MeasureState state) {
+    tempState_ = state;
 }
 
+MeasureState CalibrValues::state() {
+    return tempState_;
+}
+/*
 const char* CalibrValues::valueAsStr(Type type) {
     if (type == Type::CLBR_1) return clbr1AsStr_;
     else                      return clbr2AsStr_;

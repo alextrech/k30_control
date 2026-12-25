@@ -31,39 +31,31 @@ public:
     void prepareForNew();
     void setState(MeasureState state);
     MeasureState state();
-//    const char* resultAsStr(Mode type);
-//    bool isSingle();
 private:
     char* name_;
     int cells_[30];
-//    void intToCharArray(const int n, char* str);
-//    char ubevalAsStr_[8] = "be.0000";
-//    Mode lastMeasureMode = Mode::NONE;
-//    int countRepeatMeasureMode = 5;
     MeasureState currentState_ = MeasureState::EMPTY;
 };
 
-/*
 class CalibrValues {
 public:
     enum Type { CLBR_1, CLBR_2 };
-    void setMeasureState(MeasureState state, ErrorType err = ErrorType::NONE);
-    int value(Type type);
-    void setValues(int clbr1, int clbr2);
+    int savedValue(Type type);
+    int tempValue(Type type);
+    void setTempValues(int clbr1, int clbr2);
     void saveValues();
-    MeasureState measureState();
-    const char* valueAsStr(Type type);
+    void setState(MeasureState state);
+    MeasureState state();
 private:
-    void intToCharArray(const int n, char* str);
-    int clbr1_;
-    int clbr2_;
-    char clbr1AsStr_[8] = "calibr1";
-    char clbr2AsStr_[8] = "calibr2";
+    const int ADRMEM_CLBR1 = 10;
+    const int ADRMEM_CLBR2 = 15;
     int savedClbr1_;
     int savedClbr2_;
-    MeasureState calibrState_ = MeasureState::OK;
+    int tempClbr1_;
+    int tempClbr2_;
+    MeasureState savedState_ = MeasureState::EMPTY;
+    MeasureState tempState_ = MeasureState::EMPTY;
 };
-*/
 
 class Timers {
 public:
@@ -99,6 +91,7 @@ class AppContext {
 public:
     Mode currentMode = Mode::NONE;
     ResultValues resultValues = ResultValues("Current");
+    CalibrValues calibrValues = CalibrValues();
 };
 
 extern AppContext appContext;

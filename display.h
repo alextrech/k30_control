@@ -20,6 +20,10 @@ public:
     void changeMeasureSet(int set);
     void changeMeasureItem(int item);
     //
+    /* Setting */
+    void fullDrawSetting();
+    void updateCalibration();
+    void changeCalibrationItem(int item, bool isSelected);
 private:
     void drawPersistent();
     void drawHeader();
@@ -30,9 +34,15 @@ private:
     /* Measure */
     void drawMeasureCell(int cell, bool isSelected);
     TFT_eSPI tft;
+    /* Setting */
+    void drawCalibrationItem(int item, bool isSelected);
+    //
 
     struct Constants {
         const int start = 25;
         const int end = 479 - start;
+        const int xCntrClbrBtnSAVE = end - 50;
+        const int xCntrClbrBtnCNCL = end - 110;
+        const int yCntrClbrBtns = 290 - 15 - 10;
     } constants;
 };

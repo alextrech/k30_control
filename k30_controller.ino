@@ -1,7 +1,3 @@
-#define ADRMEM_CLBR1  10
-#define ADRMEM_CLBR2  15
-
-#include <EEPROM.h>
 #include "data.h"
 #include "input.h"
 #include "measurer.h"
